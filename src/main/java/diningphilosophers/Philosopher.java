@@ -45,17 +45,20 @@ public class Philosopher extends Thread {
                         think(); // pour augmenter la probabilité d'interblocage
                         myLeftStick.take();
                 }
-                // Si on arrive ici, on a pu "take" les 2 baguettes
-                eat();
-                // On libère les baguettes :
-                myLeftStick.release();
-                myRightStick.release();
+                if(myLeftStick.getiAmFree() && myRightStick.getiAmFree())
+                {
+                   eat(); 
+                   // On libère les baguettes :
+                    myLeftStick.release();
+                    myRightStick.release();
+                }
                 // try again
             } catch (InterruptedException ex) {
                 Logger.getLogger("Table").log(Level.SEVERE, "{0} Interrupted", this.getName());
             }
         }
     }
+
 
     // Permet d'interrompre le philosophe "proprement" :
     // Il relachera ses baguettes avant de s'arrêter

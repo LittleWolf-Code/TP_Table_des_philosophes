@@ -16,6 +16,8 @@ public class ChopStick {
         // assert iAmFree;
         iAmFree = false;
         System.out.println("baguette " + myNumber + " prise");
+        wait(3000);
+        release();
         // Pas utile de faire notifyAll ici, personne n'attend qu'elle soit occupée
     }
 
@@ -26,9 +28,14 @@ public class ChopStick {
         notifyAll(); // On prévient ceux qui attendent que la baguette soit libre
     }
 
+    synchronized public boolean getiAmFree(){
+        return iAmFree ;
+    }
+
    @Override
     public String toString() {
         return "baguette #" + myNumber;
     }
+    
     
 }
